@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Samudra House</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f8fb;--ink:#0e2238;--mute:#52657a;--blue:#2a6aa6;--deep:#0a1a2c;--line:#d8e1ea;--card:#fff;--r:14px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.65 Manrope,system-ui,sans-serif}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:400;letter-spacing:-.015em;line-height:1.08;margin:0}
+button{font:inherit;cursor:pointer;touch-action:manipulation}a{color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.skip{position:absolute;left:12px;top:-60px;background:#fff;padding:10px 14px;border-radius:8px;z-index:50}.skip:focus{top:12px}
+.w{max-width:1120px;margin:auto;padding:0 24px}
+.btn{background:var(--blue);color:#fff;border:0;border-radius:999px;padding:13px 26px;min-height:46px;font-weight:700;transition:background .2s,transform .15s}
+.btn:hover:not(:disabled){background:#1f5486}.btn:active{transform:scale(.97)}.btn:disabled{background:#c7d2de;color:#5d6e80;cursor:not-allowed}
+header{position:fixed;inset:0 0 auto;z-index:20;color:#fff;transition:background .3s,color .3s,box-shadow .3s;padding-top:env(safe-area-inset-top)}
+header.solid{background:#fffffff2;color:var(--ink);box-shadow:0 1px 0 var(--line);backdrop-filter:blur(8px)}
+header .w{display:flex;align-items:center;gap:22px;height:72px}
+.brand{font:500 1.45rem Fraunces,serif;text-decoration:none;margin-right:auto;letter-spacing:-.01em}
+header nav{display:flex;gap:26px}header nav a{text-decoration:none;font-weight:500;font-size:.95rem;opacity:.92;padding:8px 0;background:linear-gradient(currentColor,currentColor) 0 100%/0 1.5px no-repeat;transition:background-size .25s}header nav a:hover{background-size:100% 1.5px}
+.ghost{background:none;border:1px solid currentColor;border-radius:999px;color:inherit;padding:8px 16px;min-height:44px;font-weight:500;font-size:.9rem;opacity:.95}
+#lang{display:flex;padding:3px;position:relative;min-height:44px;align-items:center}#lang span{position:relative;z-index:1;width:40px;text-align:center;font-size:.82rem;font-weight:700;transition:color .25s}
+#lang::before{content:"";position:absolute;left:3px;top:3px;bottom:3px;width:40px;border-radius:999px;background:#fff;transition:transform .3s cubic-bezier(.4,.1,.2,1)}header.solid #lang::before{background:var(--ink)}
+#lang.id::before{transform:translateX(40px)}#lang span.on{color:var(--ink)}header.solid #lang span.on{color:#fff}
+.hero{position:relative;min-height:calc(100svh - 56px);display:flex;flex-direction:column;justify-content:flex-end;color:#fff;background:var(--deep);clip-path:inset(0 0 -90px 0)}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.06);animation:settle 2.4s ease-out forwards}@keyframes settle{to{transform:scale(1)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0a1a2c80 0,#0a1a2c10 35%,#0a1a2cb3 100%)}
+.hero .w{position:relative;z-index:2;width:100%;padding-bottom:132px}
+.eyebrow{letter-spacing:.18em;text-transform:uppercase;font-size:.78rem;font-weight:700;margin-bottom:18px;opacity:.9}
+h1{font-size:clamp(2.8rem,7.5vw,5.6rem);max-width:12em}.hero p.lead{max-width:30em;font-size:1.12rem;margin:20px 0 0;opacity:.95}
+.bar{position:absolute;z-index:5;left:50%;bottom:-44px;transform:translateX(-50%);width:min(1072px,calc(100% - 32px));background:var(--card);color:var(--ink);border-radius:20px;box-shadow:0 20px 50px #0a1a2c33;display:grid;grid-template-columns:1.2fr 1.2fr 1fr auto;gap:0;padding:10px}
+.fld{border:0;background:none;text-align:left;padding:10px 20px;border-right:1px solid var(--line);border-radius:12px;min-height:64px;color:inherit}.fld:hover{background:var(--bg)}
+.fld small,.lbl{display:block;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);font-weight:700}.fld b{font-weight:500;font-size:1.05rem}
+.guests{display:flex;align-items:center;justify-content:space-between;padding:10px 20px}.step{display:flex;align-items:center;gap:12px}
+.step button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:1.2rem;color:var(--ink);transition:background .2s}.step button:hover{background:var(--bg)}
+.bar .btn{margin:6px}
+#cal{position:absolute;z-index:6;left:0;right:0;bottom:calc(100% + 12px);margin:auto;width:min(680px,100%);background:#fff;color:var(--ink);border-radius:20px;box-shadow:0 24px 60px #0a1a2c40;padding:22px;transform-origin:top;animation:pop .22s ease-out}
+@keyframes pop{from{opacity:0;transform:translateY(-8px) scale(.98)}}
+.months{display:grid;grid-template-columns:1fr 1fr;gap:28px}.mh{display:flex;justify-content:space-between;align-items:center;min-height:44px;margin-bottom:6px}.mh b{font:500 1.15rem Fraunces,serif}
+.mh button{width:44px;height:44px;border:0;border-radius:50%;background:none;font-size:1.2rem}.mh button:hover{background:var(--bg)}
+.g{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}.g i{font-style:normal;font-size:.72rem;color:var(--mute);font-weight:700;padding:6px 0}
+.d{height:44px;border:0;background:none;border-radius:50%;color:var(--ink);font-weight:500}.d:hover:not(:disabled){background:var(--bg);box-shadow:inset 0 0 0 1.5px var(--blue)}.d:disabled{color:#a8b5c2;cursor:not-allowed}
+.d.rng{background:#e4eef8;border-radius:0}.d.end{background:var(--blue);color:#fff;border-radius:50%}
+.calf{display:flex;justify-content:space-between;align-items:center;margin-top:12px;color:var(--mute);font-size:.9rem}
+section{padding:96px 0}.first{padding-top:150px}
+.intro{display:grid;grid-template-columns:1.1fr 1fr;gap:64px;align-items:end}h2{font-size:clamp(2rem,4.4vw,3.1rem)}.intro p{margin:0;color:var(--mute);font-size:1.08rem}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:56px;border-top:1px solid var(--line);padding-top:28px}.stats b{display:block;font:400 2.2rem Fraunces,serif}.stats span{color:var(--mute);font-size:.95rem}
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:40px;flex-wrap:wrap}.head p{margin:0;color:var(--mute)}
+.rooms{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.rc{background:var(--card);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 0 var(--line);transition:transform .3s,box-shadow .3s}.rc:hover{transform:translateY(-4px);box-shadow:0 18px 40px #0a1a2c1f}
+.ph{aspect-ratio:4/3;overflow:hidden;background:#cfdbe7}.ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s}.rc:hover .ph img{transform:scale(1.05)}
+.rb{padding:24px;display:flex;flex-direction:column;gap:10px;flex:1}.rb h3{font-size:1.55rem}.rb p{margin:0;color:var(--mute);font-size:.98rem}.meta{font-size:.85rem;color:var(--mute);font-weight:500}
+.pr{margin-top:auto;display:flex;justify-content:space-between;align-items:end;gap:12px;padding-top:16px;border-top:1px solid var(--line)}.pr b{font:400 1.7rem Fraunces,serif}.pr small{color:var(--mute);display:block;font-size:.82rem}
+.wide{position:relative;height:min(70vh,560px);display:grid;place-items:end start;color:#fff;overflow:hidden;background:var(--deep)}.wide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.wide::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0a1a2caa,#0000 60%)}
+.wide blockquote{position:relative;z-index:2;margin:0;padding:40px max(24px,calc(50% - 536px));font:400 clamp(1.5rem,3.4vw,2.4rem)/1.25 Fraunces,serif;max-width:24em}
+.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:0 48px}.facts div{display:flex;justify-content:space-between;gap:20px;padding:18px 0;border-bottom:1px solid var(--line)}.facts span{color:var(--mute)}.facts b{font-weight:500;text-align:right}
+.find{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}.card{background:var(--deep);color:#fff;border-radius:var(--r);padding:36px}.card p{margin:0 0 6px}.card .btn{margin-top:18px;background:#fff;color:var(--deep)}
+footer{border-top:1px solid var(--line);padding:32px 0 48px;color:var(--mute);font-size:.9rem;text-align:center}
+dialog{border:0;border-radius:20px;padding:0;width:min(440px,calc(100% - 24px));color:var(--ink);box-shadow:0 30px 80px #0a1a2c55}dialog::backdrop{background:#0a1a2c99}dialog[open]{animation:pop .25s ease-out}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:20px 24px 0}.dh h3{font-size:1.5rem}.dh button{width:44px;height:44px;border:0;background:none;border-radius:50%;font-size:1.1rem}.dh button:hover{background:var(--bg)}
+.db{padding:16px 24px 24px}.sum{background:var(--bg);border-radius:12px;padding:16px;margin-bottom:16px}.sum div{display:flex;justify-content:space-between;gap:12px;padding:3px 0}.sum .tot{border-top:1px solid var(--line);margin-top:8px;padding-top:10px;font-weight:700}
+.db input{width:100%;padding:13px 14px;font:inherit;border:1px solid #b6c3d1;border-radius:10px;margin:6px 0 4px;background:#fff;color:var(--ink)}.err{color:#b3261e;font-size:.88rem;min-height:1.3em;margin:0 0 10px}
+.ok{text-align:center;padding:12px 0}.ok svg{width:56px;height:56px;stroke:var(--blue);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:60;animation:draw .6s ease-out forwards}@keyframes draw{from{stroke-dashoffset:60}}
+.stay{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}.stay small{display:block;color:var(--mute)}
+.stay button{border:1px solid var(--line);background:none;border-radius:999px;padding:8px 14px;min-height:44px;color:var(--ink)}.stay button:hover,.stay button.sure{background:#b3261e;color:#fff;border-color:#b3261e}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}.rv.in{opacity:1;transform:none}
+main{transition:opacity .2s}body.fade main,body.fade .hero{opacity:.35}
+@media(max-width:900px){.bar{grid-template-columns:1fr 1fr;position:relative;left:auto;bottom:auto;transform:none;margin:0 auto 20px;width:calc(100% - 32px)}.hero .w{padding-bottom:36px}#cal{position:fixed;left:0;right:0;bottom:0;top:auto;width:100%;border-radius:20px 20px 0 0;max-height:85svh;overflow:auto;padding-bottom:calc(22px + env(safe-area-inset-bottom))}.fld:nth-child(2){border-right:0}.guests{border-top:1px solid var(--line);grid-column:span 2}.bar .btn{grid-column:span 2;margin:8px}.first{padding-top:72px}.intro,.find{grid-template-columns:1fr;gap:28px}.rooms{grid-template-columns:1fr}.facts{grid-template-columns:1fr}header nav{display:none}.months{grid-template-columns:1fr}.months .m2{display:none}}
+@media(max-width:520px){.hero .w{padding-bottom:28px}.stats b{font-size:1.7rem}header .w{gap:8px;padding:0 16px}.brand{font-size:1.15rem;white-space:nowrap}.ghost{padding:8px 10px;font-size:.82rem;white-space:nowrap}#lang span{width:34px}#lang::before{width:34px}#lang.id::before{transform:translateX(34px)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}.hero img{transform:none}}
+.nx,.dn{display:none}@media(max-width:900px){.nx{display:block}.dn{display:inline-block;min-height:44px;padding:8px 22px}}
+.ao{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0;min-height:48px;cursor:pointer;transition:border-color .2s,background .2s}.ao:hover{background:var(--bg)}.ao:has(input:checked){border-color:var(--blue);background:#e8f1fa}.ao span{flex:1}.ao input{width:20px;height:20px;margin:0;accent-color:var(--blue)}
+.ref{font:500 2rem/1 'Fraunces',serif;letter-spacing:.12em;background:var(--bg);border-radius:12px;padding:14px;margin:10px 0}.acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.ghost2,.acts2 button{border:1px solid var(--line);background:none;border-radius:999px;padding:10px 18px;min-height:44px;color:var(--ink)}.ghost2:hover,.acts2 button:hover:not(.sure){background:var(--bg)}.acts2 button.sure{background:#b3261e;color:#fff;border-color:#b3261e}.acts2{display:flex;gap:8px}
+.stay{align-items:flex-start;flex-wrap:wrap}.stay .acts2 button{padding:6px 14px}
+header{transition:background .3s,color .3s,box-shadow .3s,transform .35s}header.hide{transform:translateY(-100%)}.hero .w{padding-top:104px}
+#aor{display:block!important;padding:0!important}#aor div{display:flex;justify-content:space-between;gap:12px}.rc .btn{white-space:nowrap}
+.amen{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.amen div{display:flex;flex-direction:column;align-items:center;gap:10px;background:#fff;border-radius:var(--r);padding:20px 8px;font-weight:500;font-size:.92rem;text-align:center;box-shadow:0 1px 0 var(--line);transition:transform .25s,box-shadow .25s}.amen div:hover{transform:translateY(-3px);box-shadow:0 12px 26px #0a1a2c1a}
+.ic{width:30px;height:30px;fill:none;stroke:var(--blue);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.ic.pp{width:20px;height:20px;stroke:var(--mute);margin-right:3px}.meta{display:flex}
+.tl{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;position:relative}.ev{position:relative;background:#fff;border-radius:var(--r);padding:26px 12px 20px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px;box-shadow:0 1px 0 var(--line)}
+.ev b{font:400 1.45rem Fraunces,serif}.ev span{color:var(--mute);font-size:.92rem}.ev.nx{background:var(--deep);color:#fff;transform:translateY(-6px);box-shadow:0 18px 34px #0a1a2c40}.ev.nx span{color:#b9cadb}.ev.nx .ic{stroke:#8fc3f0}
+.ev em{position:absolute;top:-11px;background:var(--blue);color:#fff;font:700 .7rem Manrope,sans-serif;font-style:normal;letter-spacing:.1em;text-transform:uppercase;padding:3px 10px;border-radius:99px}
+.badge{grid-column:1/-1;margin:14px 0 0;text-align:center;color:var(--blue);font-weight:700}
+.nights{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.np{flex:1;min-width:64px;text-align:center;border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 4px}.np small{display:block;color:var(--mute);font-weight:700;font-size:.7rem;text-transform:uppercase;letter-spacing:.08em}.np b{font-weight:500;font-size:.95rem}.np.we{background:#e4eef8;border-color:var(--blue)}
+@media(max-width:900px){.tl{grid-template-columns:1fr 1fr}.ev.nx{transform:none}.amen{margin-top:8px}}
+.sum .nights{display:flex;padding:0;margin:10px 0}.sum .np{display:block;padding:8px 4px}
+</style></head><body>
+<a class="skip" href="#rooms" data-k="skip"></a>
+<header id="hd"><div class="w"><a class="brand" href="#top">Samudra House</a>
+<nav aria-label="Main"><a href="#rooms" data-k="nRooms"></a><a href="#stay" data-k="nStay"></a><a href="#find" data-k="nFind"></a></nav>
+<button class="ghost mine" id="mine" data-k="mine"></button><button class="ghost" id="lang"></button></div></header>
+<div class="hero" id="top"><img src="https://unsplash.com/photos/ee4plOwOaMA/download?force=true&w=2000" alt="A pool surrounded by palm trees at the hotel"><div class="w"><div class="eyebrow" data-k="eye"></div><h1 data-k="h1"></h1><p class="lead" data-k="lead"></p></div>
+<div class="bar" id="bar"><button class="fld" id="fin" aria-haspopup="dialog"><small data-k="in"></small><b></b></button><button class="fld" id="fout" aria-haspopup="dialog"><small data-k="out"></small><b></b></button>
+<div class="guests"><div><span class="lbl" data-k="guests"></span><b id="gn"></b></div><div class="step"><button id="gl" aria-label="Fewer guests">−</button><button id="gm" aria-label="More guests">+</button></div></div>
+<button class="btn" id="check" data-k="check"></button><div id="cal" role="dialog" aria-label="Choose dates" hidden></div></div></div>
+<main id="main"><section class="first"><div class="w"><div class="intro rv"><h2 data-k="introH"></h2><div class="amen" id="amen"></div></div>
+<div class="stats rv"><div><b>5</b><span data-k="s1"></span></div><div><b>7–21</b><span data-k="s2"></span></div><div><b>2 min</b><span data-k="s3"></span></div></div></div></section>
+<section id="rooms" style="padding-top:0"><div class="w"><div class="head rv"><h2 data-k="roomsH"></h2><p id="rsub"></p></div><div class="rooms" id="rl"></div></div></section>
+<div class="wide"><img src="https://unsplash.com/photos/_pPHgeHz1uk/download?force=true&w=2000" alt="Hotel pool with palm trees" loading="lazy"><blockquote data-k="quote"></blockquote></div>
+<section id="stay"><div class="w"><div class="head rv"><h2 data-k="stayH"></h2></div><div class="tl rv" id="tl"></div></div></section>
+<section id="find" style="padding-top:0"><div class="w find"><div class="rv"><h2 data-k="findH"></h2><p style="color:var(--mute)" data-k="findP"></p></div><div class="card rv"><p><b>Samudra House</b></p><p>24 Sample Street</p><p data-k="town"></p><p>(555) 010-0142</p><button class="btn" id="copy"></button></div></div></section></main>
+<footer><div class="w" data-k="demo"></div></footer>
+<dialog id="dlg"></dialog>
+<script>
+const $=i=>document.getElementById(i),DAY=864e5,rd=(k,f)=>{try{return JSON.parse(localStorage.getItem(k))??f}catch(e){return f}},sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const T={skip:['Skip to rooms','Lewati ke kamar'],nRooms:['Rooms','Kamar'],nStay:['A day here','Sehari'],nFind:['Find us','Lokasi'],mine:['My stays','Reservasi saya'],
+eye:['Boutique hotel','Hotel butik'],h1:['Quiet rooms, a slow morning, the sea nearby.','Kamar yang tenang, pagi yang santai, laut yang dekat.'],lead:['Five rooms. One pool. Breakfast made fresh.','Lima kamar. Satu kolam. Sarapan segar.'],
+in:['Check-in','Masuk'],out:['Check-out','Keluar'],guests:['Guests','Tamu'],check:['Check availability','Cek ketersediaan'],
+introH:['Small on purpose. Good at the simple things.','Sengaja kecil. Mahir dalam hal sederhana.'],introP:['We keep Samudra House small so we can look after you properly. Good beds, strong coffee, and nobody rushing you.','Kami sengaja menjaga Samudra House tetap kecil agar bisa melayani Anda dengan baik. Tempat tidur nyaman, kopi mantap, dan tidak ada yang terburu-buru.'],
+s1:['rooms, no more','kamar saja'],s2:['pool open daily','kolam buka setiap hari'],s3:['to the beach','ke pantai'],roomsH:['Rooms','Kamar'],
+quote:['“A place people don’t want to leave.”','“Tempat yang membuat orang enggan pergi.”'],
+stayH:['A day at Samudra','Sehari di Samudra'],nextL:['Next','Berikutnya'],findH:['Find us','Temukan kami'],findP:['Two minutes from the beach.','Dua menit dari pantai.'],town:['Your Town','Kota Anda'],
+demo:['Demo website. Samudra House is not a real hotel, and no bookings are sent.','Situs contoh. Samudra House bukan hotel sungguhan, dan pemesanan tidak dikirim.']};
+const I={pool:'M2 18c2 0 2-1.5 4-1.5S8 18 10 18s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5M8 14V5a2 2 0 0 1 4 0M16 14V5a2 2 0 0 1 4 0M8 8h8',cup:'M4 9h13v5a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4zM17 10h2a2 2 0 0 1 0 4h-2M8 3v3M12 3v3',wifi:'M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 19.5h.01',snow:'M12 2v20M4.5 7l15 10M19.5 7l-15 10',sun:'M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM12 1v2M12 21v2M4 4l1.5 1.5M18.5 18.5L20 20M1 12h2M21 12h2M4 20l1.5-1.5M18.5 5.5L20 4',car:'M3 16v-4l2-5h14l2 5v4M3 16h18M3 16v2h3v-2M18 16v2h3v-2M6 12h12',door:'M5 21V3h10v18M3 21h18M12 12h.01',user:'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0'};
+const ic=(k,c='')=>`<svg class="ic ${c}" viewBox="0 0 24 24" aria-hidden="true"><path d="${I[k]}"/></svg>`;
+const AM=[['pool',['Pool','Kolam']],['cup',['Breakfast','Sarapan']],['wifi',['Fast Wi-Fi','Wi-Fi cepat']],['snow',['Air-con','AC']],['sun',['Beach nearby','Dekat pantai']],['car',['Airport pickup','Jemput bandara']]];
+const EV=[[6.5,['Breakfast','Sarapan'],'cup'],[7,['Pool opens','Kolam buka'],'pool'],[11,['Check-out','Check-out'],'door'],[14,['Check-in','Check-in'],'door'],[21,['Pool closes','Kolam tutup'],'pool']];
+const ft=h=>{const a=Math.floor(h),m=h%1?'30':'00';return L==='id'?String(a).padStart(2,'0')+'.'+m:((a%12)||12)+':'+m+' '+(a<12?'am':'pm')};
+const R=[{id:'g',n:['Garden Room','Kamar Taman'],d:['Private terrace onto the garden.','Teras pribadi menghadap taman.'],cap:2,usd:48,idr:720,u:2,img:'nclN_J0UtJ8',a:'White linen bed in a bright room'},
+{id:'p',n:['Pool Room','Kamar Kolam'],d:['Steps from the water.','Beberapa langkah dari kolam.'],cap:2,usd:62,idr:950,u:2,img:'_Swg04CP0bU',a:'Hotel bedroom with white bedding'},
+{id:'s',n:['The Suite','Suite'],d:['Sitting area, room for four.','Ruang duduk, muat empat orang.'],cap:4,usd:95,idr:1450,u:1,img:'L9GsIbPCXKU',a:'Airy tropical bedroom with a wicker basket'}];
+const F=[[['Check-in','Check-in'],['From 2 pm','Mulai 14.00']],[['Check-out','Check-out'],['By 11 am','Sebelum 11.00']],[['Breakfast','Sarapan'],['6.30 to 10 am, included','06.30–10.00, termasuk']],[['Cancellation','Pembatalan'],['Free up to 48 hours before','Gratis hingga 48 jam sebelumnya']]];
+let L=rd('sh-l','en'),today=new Date().setHours(0,0,0,0),inD=today+7*DAY,outD=today+9*DAY,gu=2,pick='in',pend=false,view=new Date(today);view.setDate(1);
+const t=k=>T[k][L==='id'?1:0],p=a=>a[L==='id'?1:0],loc=()=>L==='id'?'id-ID':'en-US',all=q=>[...document.querySelectorAll(q)];
+const fd=(x,o={weekday:'short',day:'numeric',month:'short'})=>new Date(x).toLocaleDateString(loc(),o),nights=()=>Math.round((outD-inD)/DAY),nt=n=>n+' '+(L==='id'?'malam':n>1?'nights':'night');
+const fm=(usd,idr,k=1)=>L==='id'?'Rp'+(Math.round(idr*k)*1000).toLocaleString('id-ID'):'$'+Math.round(usd*k).toLocaleString('en-US'),price=(r,k=1)=>fm(r.usd,r.idr,k);
+const quote=()=>{let k=0,we=0;for(let d=inD;d<outD;d+=DAY){const w=[5,6].includes(new Date(d).getDay());k+=w?1.2:1;if(w)we++}return{k,we}};
+const AO=[{n:['Airport pickup','Jemput bandara'],usd:18,idr:270},{n:['Late check-out until 2 pm','Check-out siang, 14.00'],usd:15,idr:225}];
+const ymd=x=>{const d=new Date(x);return d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')};
+function ics(b){const r=R.find(q=>q.id===b.r),txt=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Samudra House//Demo//EN','BEGIN:VEVENT','UID:'+b.ref+'@samudra.demo','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z','DTSTART;VALUE=DATE:'+ymd(b.in),'DTEND;VALUE=DATE:'+ymd(b.out),'SUMMARY:Samudra House - '+r.n[0],'DESCRIPTION:Booking '+b.ref+' (demo)','LOCATION:24 Sample Street','END:VEVENT','END:VCALENDAR'].join('\r\n'),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/calendar'}));a.download='samudra-house-'+b.ref+'.ics';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+const hash=x=>Math.abs(Math.sin(x*12.9898)*43758.5453)%1;
+function free(r,i){let worst=0;for(let d=inD;d<outD;d+=DAY){let c=0;rd('sh-b',[]).forEach(b=>{if(b.r===r.id&&d>=b.in&&d<b.out)c++});if(hash(d/DAY+i*7)<.1)c=r.u;worst=Math.max(worst,c)}return worst<r.u}
+function render(){document.documentElement.lang=L;all('[data-k]').forEach(e=>e.textContent=t(e.dataset.k));
+$('lang').innerHTML='<span class="'+(L==='en'?'on':'')+'">EN</span><span class="'+(L==='id'?'on':'')+'">ID</span>';$('lang').className='ghost '+(L==='id'?'id':'');$('lang').setAttribute('aria-label',L==='id'?'Bahasa Indonesia. Ganti ke English':'Language: English. Switch to Indonesian');
+$('fin').lastChild.textContent=fd(inD);$('fout').lastChild.textContent=pend?(L==='id'?'Pilih tanggal':'Select date'):fd(outD);$('gn').textContent=gu;$('copy').textContent=L==='id'?'Salin alamat':'Copy address';
+$('rsub').textContent=nt(nights())+' · '+fd(inD)+' → '+fd(outD);
+$('rl').innerHTML=R.map((r,i)=>{const ok=free(r,i)&&gu<=r.cap,why=gu>r.cap?(L==='id'?'Maks. '+r.cap+' tamu':'Up to '+r.cap+' guests'):(L==='id'?'Penuh':'Sold out');
+return`<article class="rc rv in"><div class="ph"><img src="https://unsplash.com/photos/${r.img}/download?force=true&w=900" alt="${r.a}" loading="lazy"></div><div class="rb"><h3>${p(r.n)}</h3><div class="meta" aria-label="${L==='id'?'Hingga '+r.cap+' tamu':'Up to '+r.cap+' guests'}">${ic('user','pp').repeat(r.cap)}</div><p>${p(r.d)}</p><div class="pr"><div><b>${price(r,quote().k)}</b><small>${price(r)} / ${L==='id'?'malam':'night'}${quote().we?(L==='id'?'<br>Jum–Sab +20%':'<br>Fri–Sat +20%'):''}</small></div><button class="btn" data-r="${r.id}" ${ok?'':'disabled'}>${ok?(L==='id'?'Pesan':'Reserve'):why}</button></div></div></article>`}).join('');
+all('[data-r]').forEach(b=>b.onclick=()=>reserve(R.find(r=>r.id===b.dataset.r)));
+$('amen').innerHTML=AM.map(a=>`<div>${ic(a[0])}<span>${p(a[1])}</span></div>`).join('');
+const nowH=new Date().getHours()+new Date().getMinutes()/60;let nx=EV.findIndex(e=>e[0]>nowH);if(nx<0)nx=0;
+$('tl').innerHTML=EV.map((e,i)=>`<div class="ev ${i===nx?'nx':''}">${i===nx?'<em>'+t('nextL')+'</em>':''}${ic(e[2])}<b>${ft(e[0])}</b><span>${p(e[1])}</span></div>`).join('')+`<p class="badge">✓ ${L==='id'?'Batal gratis hingga 48 jam sebelumnya':'Free cancellation up to 48 hours before'}</p>`;cal()}
+function cal(){const c=$('cal');if(c.hidden)return;const mo=o=>{const m=new Date(view);m.setMonth(m.getMonth()+o);const first=m.getDay(),len=new Date(m.getFullYear(),m.getMonth()+1,0).getDate();
+let h=`<div class="m${o+1}"><div class="mh">${o===0?'<button data-n="-1" aria-label="Previous month">‹</button>':'<span></span>'}<b>${fd(+m,{month:'long',year:'numeric'})}</b>${o===1?'<button data-n="1" aria-label="Next month">›</button>':'<button class="nx" data-n="1" aria-label="Next month">›</button>'}</div><div class="g">`;
+for(let i=0;i<7;i++)h+='<i>'+new Date(2024,0,7+i).toLocaleDateString(loc(),{weekday:'narrow'})+'</i>';h+='<span></span>'.repeat(first);
+for(let d=1;d<=len;d++){const x=new Date(m.getFullYear(),m.getMonth(),d).getTime(),cl=(x===inD||(x===outD&&!pend))?'end':(!pend&&x>inD&&x<outD?'rng':'');h+=`<button class="d ${cl}" data-d="${x}" ${x<today||(pick==='out'&&x>inD+14*DAY)?'disabled':''} aria-label="${fd(x,{weekday:'long',day:'numeric',month:'long'})}" ${cl==='end'?'aria-pressed="true"':''}>${d}</button>`}return h+'</div></div>'};
+c.innerHTML=`<div class="months">${mo(0)}${mo(1)}</div><div class="calf"><span>${pick==='in'?(L==='id'?'Pilih tanggal masuk':'Choose check-in'):(L==='id'?'Pilih tanggal keluar':'Choose check-out')}</span><span>${pend?'':nt(nights())}</span><button class="btn dn" id="dn">${L==='id'?'Selesai':'Done'}</button></div>`;
+$('dn').onclick=closeCal;all('[data-n]').forEach(b=>b.onclick=()=>{view.setMonth(view.getMonth()+ +b.dataset.n);cal()});
+all('.d').forEach(b=>b.onclick=()=>{const x=+b.dataset.d;if(pick==='in'||x<=inD){inD=x;outD=x+DAY;pick='out';pend=true}else{outD=x;pend=false;c.hidden=true;pick='in'}render()})}
+function closeCal(){if($('cal').hidden)return;$('cal').hidden=true;pend=false;pick='in';render()}
+function openCal(w){pick=w;const c=$('cal');c.hidden=false;view=new Date(w==='in'?inD:outD);view.setDate(1);cal();c.querySelector('.d:not(:disabled)')}
+$('fin').onclick=()=>openCal('in');$('fout').onclick=()=>openCal('out');
+addEventListener('pointerdown',e=>{if(!$('cal').hidden&&!e.target.closest('#cal,#fin,#fout')){closeCal()}});addEventListener('keydown',e=>{if(e.key==='Escape')closeCal()});
+$('gl').onclick=()=>{gu=Math.max(1,gu-1);render()};$('gm').onclick=()=>{gu=Math.min(6,gu+1);render()};$('check').onclick=()=>{closeCal();$('rooms').scrollIntoView({behavior:'smooth'})};
+const dlg=$('dlg'),shell=(title,body)=>{dlg.innerHTML=`<div class="dh"><h3></h3><button aria-label="${L==='id'?'Tutup':'Close'}" onclick="dlg.close()">✕</button></div><div class="db">${body}</div>`;dlg.querySelector('h3').textContent=title;if(!dlg.open)dlg.showModal()};
+const nightsHtml=r=>{let h='';for(let d=inD;d<outD;d+=DAY){const w=[5,6].includes(new Date(d).getDay());h+=`<div class="np ${w?'we':''}"><small>${fd(d,{weekday:'short'})}</small><b>${price(r,w?1.2:1)}</b></div>`}return h};
+function reserve(r){const n=nights(),q=quote(),sel=new Set(),idn=L==='id';
+const tot=()=>[r.usd*q.k+[...sel].reduce((a,i)=>a+AO[i].usd,0),r.idr*q.k+[...sel].reduce((a,i)=>a+AO[i].idr,0)];
+shell((idn?'Pesan ':'Reserve ')+p(r.n),`<div class="sum"><div><span style="white-space:nowrap">${fd(inD)} → ${fd(outD)}</span><span>${gu} ${idn?'tamu':gu>1?'guests':'guest'}</span></div><div class="nights">${nightsHtml(r)}</div><div id="aor"></div><div class="tot"><span>Total</span><span id="tt"></span></div></div>
+<span class="lbl">${idn?'Tambahan':'Extras'}</span>${AO.map((a,i)=>`<label class="ao"><input type="checkbox" data-a="${i}"><span>${p(a.n)}</span><b>+${fm(a.usd,a.idr)}</b></label>`).join('')}
+<label for="nm" class="lbl" style="margin-top:14px">${idn?'Nama tamu':'Guest name'}</label><input id="nm" autocomplete="name"><p class="err" id="er" role="alert"></p><button class="btn" style="width:100%" id="go">${idn?'Konfirmasi pesanan':'Confirm booking'}</button>`);
+const upd=()=>{$('tt').textContent=fm(...tot());$('aor').innerHTML=[...sel].map(i=>`<div><span>${p(AO[i].n)}</span><span>${fm(AO[i].usd,AO[i].idr)}</span></div>`).join('')};upd();
+all('[data-a]').forEach(c=>c.onchange=()=>{c.checked?sel.add(+c.dataset.a):sel.delete(+c.dataset.a);upd()});
+$('go').onclick=()=>{const nm=$('nm').value.trim();if(!nm){$('er').textContent=idn?'Mohon isi nama Anda.':'Please tell us your name.';$('nm').focus();return}
+const ref='SH-'+Array.from({length:5},()=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[Math.floor(Math.random()*32)]).join(''),b={ref,r:r.id,nm,in:inD,out:outD,gu,total:tot(),ao:[...sel]};sv('sh-b',rd('sh-b',[]).concat(b));render();
+shell(idn?'Sampai jumpa!':'See you soon!',`<div class="ok"><svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="24"/><path d="M17 29l8 8 14-16"/></svg><p>${idn?'Pesanan Anda tersimpan. Kode pemesanan:':'Your stay is saved. Booking reference:'}</p><div class="ref">${ref}</div><p style="color:var(--mute)">${p(r.n)} · ${fd(inD)} → ${fd(outD)} · ${fm(...b.total)}</p><div class="acts"><button class="btn" id="ic">${idn?'Tambah ke kalender':'Add to calendar'}</button><button class="ghost2" onclick="dlg.close()">${idn?'Selesai':'Done'}</button></div></div>`);$('ic').onclick=()=>ics(b)}}
+function stays(){const b=rd('sh-b',[]),idn=L==='id';shell(idn?'Reservasi saya':'My stays',b.length?'<div id="sl"></div>':`<p>${idn?'Belum ada reservasi.':'No stays yet.'}</p>`);if(!b.length)return;
+b.forEach((x,i)=>{const d=document.createElement('div'),i1=document.createElement('div'),box=document.createElement('div'),bt=document.createElement('button'),cb=document.createElement('button'),r=R.find(q=>q.id===x.r);d.className='stay';i1.innerHTML='<b></b><small></small><small></small>';i1.children[0].textContent=p(r.n)+' · '+x.nm;i1.children[1].textContent=fd(x.in)+' → '+fd(x.out);i1.children[2].textContent=(x.ref||'')+(x.total?' · '+fm(...x.total):'');
+cb.textContent=idn?'Kalender':'Calendar';cb.onclick=()=>ics(x.ref?x:{...x,ref:'SH-DEMO'});bt.textContent=idn?'Batalkan':'Cancel';let s=0;bt.onclick=()=>{if(!s){s=1;bt.className='sure';bt.textContent=idn?'Yakin?':'Sure?';setTimeout(()=>{s=0;bt.className='';bt.textContent=idn?'Batalkan':'Cancel'},3000);return}b.splice(i,1);sv('sh-b',b);render();stays()};box.className='acts2';box.append(cb,bt);d.append(i1,box);$('sl').append(d)})}
+$('mine').onclick=stays;
+$('lang').onclick=()=>{document.body.classList.add('fade');setTimeout(()=>{L=L==='id'?'en':'id';sv('sh-l',L);render();document.body.classList.remove('fade')},200)};
+$('copy').onclick=()=>navigator.clipboard.writeText('24 Sample Street').then(()=>{$('copy').textContent='✓ '+(L==='id'?'Tersalin':'Copied');setTimeout(render,1600)}).catch(()=>{});
+const hd=$('hd');let ly=0;const sc=()=>{const y=scrollY;hd.classList.toggle('solid',y>40);hd.classList.toggle('hide',y>320&&y>ly+4&&!hd.contains(document.activeElement));if(Math.abs(y-ly)>4)ly=y};addEventListener('scroll',sc,{passive:true});sc();
+render();const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});all('.rv:not(.in)').forEach(e=>io.observe(e));
+</script></body></html>
